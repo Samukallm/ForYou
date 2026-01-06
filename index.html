@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET E BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- FUNDO ANIMADO (ESTRELAS) --- */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: twinkle infinite ease-in-out alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- CONTAINER PRINCIPAL (VIDRO) --- */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            text-align: center;
+            opacity: 0; /* Começa invisível para animação */
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- TELA DE BLOQUEIO / COUNTDOWN --- */
+        #lock-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        h1.title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff9a9e;
+            text-shadow: 0 0 10px rgba(255, 154, 158, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .countdown {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-top: 1rem;
+        }
+
+        .heart-icon {
+            font-size: 3rem;
+            color: #ff6b6b;
+            animation: beat 1.2s infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* --- CONTEÚDO DA CARTA --- */
+        #letter-content {
+            display: none; /* Escondido até a hora certa */
+            text-align: left;
+        }
+
+        .letter-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ececec;
+            text-align: justify;
+            margin-bottom: 1.5rem;
+            white-space: pre-wrap; /* Respeita quebras de linha se houver */
+        }
+
+        .highlight {
+            color: #ff9a9e;
+            font-weight: 600;
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin-top: 2rem;
+            color: #ff9a9e;
+        }
+
+        .photo-frame {
+            margin: 0 auto 20px auto;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        /* Botão para tocar música (opcional visualmente) */
+        .music-note {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="star-container"></div>
+
+    <div class="container" id="main-container">
+        
+        <div id="lock-screen">
+            <div class="heart-icon">🔒</div>
+            <h1 class="title">Quase lá...</h1>
+            <p>Uma surpresa especial espera por você.</p>
+            <div class="countdown" id="timer">Calculando...</div>
+            <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.6;">Disponível em 07/01 às 00:00</p>
+        </div>
+
+        <div id="letter-content">
+            
+            <div class="photo-frame">❤️</div>
+            <h1 class="title" style="text-align: center;">Feliz Aniversário</h1>
+            
+            <div class="letter-text">
+                Feliz aniversário meu amor, fiz esse site pra te parabenizar e agradecer por ter você na minha vida, você é a pessoa mais incrível que eu já conheci, e é aquela história, <span class="highlight">você é linda como uma miss</span>, educada como uma princesa, uma boneca esculpida pelas mãos de um artista.
+                <br><br>
+                Você é perfeita em todos os pequenos detalhes mesmo que sejam os menores, você é a razão do meu sorriso todos os dias, o motivo de eu ser feliz como eu sou hoje, você é o meu tudo, você me faz sentir único e sortudo por ter você (e isso eu sou mesmo).
+                <br><br>
+                Você é como a pérola mais linda escondida entre milhões de bilhões de areias do mar, é a sereia que tantos historiadores buscaram ao longo da vida, o quadro que os pintores tentam desenhar mas sempre falham. Seu sorriso é como uma paisagem que traz conforto e alegria, <span class="highlight">seus olhos são como uma infinidade de estrelas do espaço</span>, seu cabelo é como um mar calmo e escuro sob a luz da lua.
+                <br><br>
+                Você é a junção de todos os meus pedidos para Deus em cada noite que passei clamando, sua presença é como estar no paraíso em frente ao anjo mais belo. Eu agradeço a Deus por ter você nesses quase 5 meses de alegria e paz, e agradeço você também pelo seu amor que se eu não tivesse conhecido você, em uma vida inteira eu não saberia o que é ser amado de verdade.
+                <br><br>
+                Você sabe que eu amo você meu amor, eu amo você assim como o sol ama a lua, minha preciosidade é e sempre vai ser você...
+            </div>
+
+            <div class="signature">
+                Com todo meu amor.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- CONFIGURAÇÃO DA DATA ALVO ---
+        // Ano, Mês (0 = Janeiro), Dia, Hora, Minuto, Segundo
+        // Mude aqui se quiser testar. Para 7 de Janeiro de 2026: (2026, 0, 7, 0, 0, 0)
+        const targetDate = new Date(2026, 0, 7, 0, 0, 0).getTime(); 
+
+        const lockScreen = document.getElementById('lock-screen');
+        const letterContent = document.getElementById('letter-content');
+        const timerElement = document.getElementById('timer');
+        const mainContainer = document.getElementById('main-container');
+
+        // Animação de entrada
+        setTimeout(() => {
+            mainContainer.classList.add('visible');
+        }, 100);
+
+        // --- GERAR ESTRELAS DO FUNDO ---
+        function createStars() {
+            const container = document.getElementById('star-container');
+            const starCount = 100;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                // Posição aleatória
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                // Tamanho aleatório
+                const size = Math.random() * 3 + 'px';
+                star.style.width = size;
+                star.style.height = size;
+                // Duração da animação aleatória
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // --- LÓGICA DO TEMPO ---
+        const checkTime = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // Cálculos de tempo
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Exibir contagem regressiva
+            if (distance > 0) {
+                // Formatação bonita 00:00:00
+                timerElement.innerHTML = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            } else {
+                // HORA CHEGOU!
+                clearInterval(checkTime);
+                unlockContent();
+            }
+        }, 1000);
+
+        function unlockContent() {
+            // Efeito suave de transição
+            lockScreen.style.opacity = '0';
+            setTimeout(() => {
+                lockScreen.style.display = 'none';
+                letterContent.style.display = 'block';
+                
+                // Pequena animação de entrada para o texto
+                letterContent.style.opacity = '0';
+                setTimeout(() => {
+                    letterContent.style.transition = 'opacity 1s ease';
+                    letterContent.style.opacity = '1';
+                }, 100);
+            }, 500);
+        }
+
+        // Checagem imediata para evitar "piscar" a tela de bloqueio se já passou da hora
+        if (new Date().getTime() >= targetDate) {
+            clearInterval(checkTime);
+            lockScreen.style.display = 'none';
+            letterContent.style.display = 'block';
+        }
+
+    </script>
+</body>
+</html>
